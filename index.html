@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://telegram.org"></script>
+</head>
+<body>
+  <button id="send">Отправить в бота</button>
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    document.getElementById('send').addEventListener('click', () => {
+      tg.sendData(JSON.stringify({ hello: 'from console bot' }));
+      tg.close();
+    });
+  </script>
+</body>
+</html>
